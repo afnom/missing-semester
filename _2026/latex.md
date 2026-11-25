@@ -18,9 +18,9 @@ Like some programming languages, we write LaTeX code which exists in a `.tex` fi
 
 # When to use LaTeX
 LaTeX is a useful tool when you're:
-- Writing a research paper, dissertation, presentation or letter.
-- Typesetting content with mathematical equations, tables or graphs.
-- Writing large documents (thesis or book) which has chapters, citations, cross-references etc.
+- Writing a research paper, dissertation, presentation, or letter.
+- Typesetting content with mathematical equations, tables, or graphs.
+- Writing large documents (thesis or book) which has chapters, citations, cross-references, etc.
     
 It's **amazing** for maths!
 
@@ -34,7 +34,7 @@ There are lots of LaTeX compilers and editors available:
 - [TeX Maker](https://www.xm1math.net/texmaker/)
 - [MacTeX](https://www.tug.org/mactex/)
 
-We'll be focusing on [Overleaf](https://www.overleaf.com) which we have (premium!) access to through the University (log in through your institution's SSO).
+We'll be focusing on [Overleaf](https://www.overleaf.com) which we have (premium!) access to through the University (log in through your institution's SSO or link a personal account to your university email).
 
 # Let's make a document!
 ## The basics
