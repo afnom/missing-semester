@@ -2,7 +2,7 @@
 layout: lecture
 title: "#7: Introduction to LaTeX"
 date: 2026-11-26
-ready: false
+ready: true
 hide: false
 ---
 # Introduction to LaTeX
