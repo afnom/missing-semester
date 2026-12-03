@@ -176,7 +176,7 @@ But (72 + 85 + 90 + 64) / 4 is 77.75. Our program runs, but it's wrong. Time to 
 
 ## What is debugging?
 
-A bug is any case where a program behaves differently to how we intended. It may crash, give the wrong answer, hang, or is too slow.
+A bug is any case where a program behaves differently to how we intended. It may crash, give the wrong answer or just hang.
 
 **Debugging** is finding out why your program isn't working and fixing it. The hard part is rarely the fix but rather finding where the program's behaviour changes from what you expected. Debugging tools let you see what your program is actually doing, rather than what you think it's doing.
 
@@ -214,8 +214,7 @@ There are downsides to this method however!
 
 - We are required to have the source code
 - We have to guess in advance what to print, then edit and rerun each time (spotting the variable like total may not be so simple in larger programs!)
-- The print statements may change program optimisations, altering any undefined
-  behaviour/edge cases 
+- The print statements may change program optimisations, altering any undefined behaviour/edge cases (the print command can slow down your program alot!) 
 
 A **debugger** solves this: it lets you pause a running program, inspect its state, and step through it line by line, without modifying the code.
 
@@ -506,7 +505,7 @@ $ ./setup.sh
 
 # Part 3: A Little Bit of Profiling
 
-Debugging answers "why is my program *wrong*?". Profiling answers "why is it *slow*?" (or "why does it use so much memory?"). The golden rule: **measure, don't guess**. Programmers are notoriously bad at guessing where time is spent.
+So with debugging we can fix our broken code, but what if it's running correctly but just taking a long time to run? (when realistically it shouldn't) With profiling methods we can actually measure where all of our time is being spent!
 
 ## Timing
 
@@ -519,7 +518,19 @@ user    0m0.20s
 sys     0m0.01s
 ```
 
-`real` is wall-clock time; `user` and `sys` are CPU time in your code and in the kernel. If `real` is much bigger than `user + sys`, your program is mostly *waiting* (on the network, disk, etc.), not computing.
+`real` is wall-clock time; `user` and `sys` are CPU time in your code, user being time spent executing code in user mode, and sys being executing kernel code on behalf of your program. If `real` is much bigger than `user + sys`, your program is mostly *waiting* (on the network, disk, etc.), not computing.
+
+This command can be really useful in actually benchmarking any optimisations you make! (The goal is to make time go down)
+
+Easy to see the difference when running a command like:
+```
+time sleep 3
+```
+real: ~ 3 seconds because thats how long the program should run for.
+
+user: Almost 0 because CPU did no meaningful computations.
+
+sys: Also almost 0 because very little kernel processing would be needed.
 
 ## Profilers
 
@@ -559,11 +570,14 @@ $ python3 -m cProfile -s cumtime profile_demo.py
         1    0.000    0.000    0.000    0.000 profile_demo.py:13(fast_sum)
 ```
 
-`tottime` is time in the function itself; `cumtime` includes everything it calls. Most of the time is spent waiting in `fetch_data`, and `slow_sum` takes ~0.2s while `fast_sum` computes the same answer instantly.
+`tottime` is time in the function itself; `cumtime` includes everything it calls. Most of the time is spent waiting in `fetch_data`, and `slow_sum` takes ~0.2s while `fast_sum` computes the same answer instantly. 
+
+You should also notice that the `cumtime` of main is the sum of time taken for `fetch data` + `slow_sum`!
 
 Other tools worth knowing:
 
 - **C/C++:** `perf` (`perf record ./prog`, then `perf report`), `valgrind --tool=callgrind`, and `gprof`.
+- **Rust Profililng:** `perf` and `heaptrack`
 - **Memory:** `valgrind` finds leaks and invalid memory accesses in C/C++; Python has `tracemalloc`.
 - **Visualising:** `snakeviz` (Python) and flame graphs make large profiles readable.
 
